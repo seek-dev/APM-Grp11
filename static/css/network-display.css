@@ -1,0 +1,205 @@
+:root {
+  color-scheme: light;
+  --apm-red: #c62236;
+  --apm-red-dark: #9f1b2b;
+  --apm-cream: #faf8eb;
+  --apm-taupe: #d5d2bf;
+  --apm-ink: #3d1d20;
+  --apm-muted: #7f4b51;
+  --apm-line: rgba(112, 12, 12, .12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--apm-ink);
+  background: linear-gradient(to bottom, var(--apm-red) 0, #df5a68 28%, var(--apm-cream) 62%, var(--apm-cream) 100%);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.network-display {
+  width: min(1180px, calc(100% - 32px));
+  min-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  margin: 24px auto;
+}
+
+.display-brand {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+}
+
+.brand-mark {
+  width: 55px;
+  flex: 0 0 55px;
+  color: var(--apm-taupe);
+  font: 700 38px/1 Georgia, serif;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  color: var(--apm-taupe);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.brand-name span:first-letter { color: yellow; }
+
+.display-content {
+  width: 100%;
+  margin: auto;
+  padding: 30px 18px 42px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.step-card {
+  min-width: 0;
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px;
+  border: 1px solid var(--apm-line);
+  border-radius: 14px;
+  background: rgba(255, 253, 247, .96);
+}
+
+.step-heading {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-right: 38px;
+}
+
+.step-number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  color: #b7bdb5;
+  font: 700 23px Georgia, serif;
+}
+
+.step-heading h1,
+.step-heading h2 {
+  margin: 0;
+  color: var(--apm-ink);
+  font: 700 26px/1.15 Georgia, "Times New Roman", serif;
+}
+
+.step-label {
+  margin: 0 0 8px;
+  color: #a91d2e;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.network-name {
+  width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--apm-ink);
+  font: 700 27px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.network-open,
+.ip-line,
+.start-copy {
+  margin: 8px 0 0;
+  color: var(--apm-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.network-url {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--apm-ink);
+  font: 700 22px/1.3 Georgia, "Times New Roman", serif;
+}
+
+.ip-line strong { color: var(--apm-ink); }
+
+.step-qr {
+  width: min(100%, 190px);
+  aspect-ratio: 1;
+  align-self: center;
+  margin: 18px auto 0;
+  padding: 8px;
+  background: white;
+}
+
+.step-qr[hidden],
+.qr-unavailable[hidden] { display: none; }
+
+.qr-unavailable {
+  width: min(100%, 190px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin: 18px auto 0;
+  padding: 16px;
+  color: var(--apm-muted);
+  background: var(--apm-cream);
+  text-align: center;
+}
+
+.qr-note {
+  align-self: center;
+  margin: 8px 0 0;
+  color: var(--apm-muted);
+  font-size: 12px;
+}
+
+.portal-button {
+  width: 100%;
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--apm-red);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.portal-button:hover { background: var(--apm-red-dark); }
+
+@media (max-width: 900px) {
+  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start-card { grid-column: 1 / -1; min-height: 220px; }
+}
+
+@media (max-width: 640px) {
+  .network-display { width: calc(100% - 24px); min-height: calc(100vh - 24px); margin: 12px auto; }
+  .display-content { padding: 28px 0; }
+  .steps-grid { grid-template-columns: 1fr; gap: 14px; }
+  .step-card { min-height: 0; padding: 20px; }
+  .step-heading { min-height: 50px; margin-bottom: 18px; }
+  .step-heading h1,
+  .step-heading h2 { font-size: 23px; }
+  .start-card { grid-column: auto; min-height: 210px; }
+  .portal-button { margin-top: 28px; }
+}

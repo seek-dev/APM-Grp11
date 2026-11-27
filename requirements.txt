@@ -1,0 +1,4 @@
+Flask>=3.0
+pypdf>=5.0
+pyserial>=3.5
+qrcode>=8.0

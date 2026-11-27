@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c62236">
+  <title>Connect to APM</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets/apm-icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/network-display.css') }}">
+</head>
+<body>
+  <main class="network-display">
+    <header class="display-brand">
+      <strong class="brand-mark">APM</strong>
+      <div class="brand-name"><span>Automatic</span><span>Printing</span><span>Machine</span></div>
+    </header>
+
+    <section class="display-content" aria-label="How to print">
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">01</span>
+            <h1>Connect to Wi-Fi</h1>
+          </div>
+          <p class="step-label">WI-FI NETWORK</p>
+          <p class="network-name" id="networkName">{{ network.ssid }}</p>
+          <p class="network-open">Open network · no password</p>
+          <img class="step-qr" id="wifiQr" alt="QR code to join the open Wi-Fi network" hidden>
+          <p class="qr-unavailable" id="wifiQrUnavailable">Wi-Fi unavailable</p>
+          <p class="qr-note">Scan to join</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">02</span>
+            <h2>Access Portal</h2>
+          </div>
+          <p class="step-label">PRINTER WEBSITE</p>
+          <p class="network-url" id="networkUrl">{{ network.url }}</p>
+          <p class="ip-line">Device IP <strong id="networkIp">{{ network.ip }}</strong></p>
+          <img class="step-qr" id="networkQr" alt="QR code for the printer website" hidden>
+          <p class="qr-unavailable" id="qrUnavailable">Address unavailable</p>
+          <p class="qr-note">Scan to open portal</p>
+        </article>
+
+        <article class="step-card start-card">
+          <div class="step-heading">
+            <span class="step-number">03</span>
+            <h2>Start Printing</h2>
+          </div>
+          <p class="start-copy">Upload a PDF or enter your six-digit code to begin.</p>
+          <a class="portal-button" id="portalButton" href="{{ network.url }}">Open Printer Portal</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let displayedQrUrl = "";
+    let displayedWifiSsid = "";
+
+    async function refreshNetworkInfo() {
+      try {
+        const response = await fetch("/api/network-info", { cache: "no-store" });
+        if (!response.ok) return;
+        const network = await response.json();
+        document.getElementById("networkName").textContent = network.ssid;
+        document.getElementById("networkUrl").textContent = network.url;
+        document.getElementById("networkIp").textContent = network.ip;
+        const portalButton = document.getElementById("portalButton");
+        portalButton.href = network.url.startsWith("http://") ? network.url : "/";
+        const wifiQr = document.getElementById("wifiQr");
+        const wifiUnavailable = document.getElementById("wifiQrUnavailable");
+        if (network.ssid !== "Wi-Fi not detected") {
+          wifiQr.hidden = false;
+          wifiUnavailable.hidden = true;
+          if (network.ssid !== displayedWifiSsid) {
+            wifiQr.src = `/api/wifi-qr?v=${Date.now()}`;
+            displayedWifiSsid = network.ssid;
+          }
+        } else {
+          wifiQr.hidden = true;
+          wifiUnavailable.hidden = false;
+          displayedWifiSsid = "";
+        }
+        const qr = document.getElementById("networkQr");
+        const unavailable = document.getElementById("qrUnavailable");
+        if (network.url.startsWith("http://")) {
+          qr.hidden = false;
+          unavailable.hidden = true;
+          if (network.url !== displayedQrUrl) {
+            qr.src = `/api/network-qr?v=${Date.now()}`;
+            displayedQrUrl = network.url;
+          }
+        } else {
+          qr.hidden = true;
+          unavailable.hidden = false;
+          displayedQrUrl = "";
+        }
+      } catch (_) {}
+    }
+
+    refreshNetworkInfo();
+    setInterval(refreshNetworkInfo, 10000);
+  </script>
+</body>
+</html>

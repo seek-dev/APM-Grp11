@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APM V3</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/apm-identity.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong class="brand-mark">APM</strong>
+        <div class="brand-name"><span>Automatic</span><span>Printing</span><span>Machine</span></div>
+      </div>
+      <div class="step-indicator" id="stepIndicator">Step 1 of 3</div>
+    </header>
+
+    <section class="panel active" id="stepCode">
+      <div class="hero-copy">
+        <p class="eyebrow">Welcome</p>
+        <h1>Print your document</h1>
+        <p>Use an existing code or upload a PDF to begin.</p>
+      </div>
+      <div class="entry-grid">
+        <div class="card code-card">
+          <span class="card-number">1</span><h2>Have a code?</h2>
+          <label for="codeInput">Six-digit code</label>
+          <input id="codeInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000">
+          <button class="primary" id="codeButton">Continue</button>
+        </div>
+        <div class="divider"><span>or</span></div>
+        <label class="card upload-card" for="pdfInput">
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf">
+          <span class="upload-icon">↑</span><h2>Upload a PDF</h2>
+          <p>Tap here to choose a document</p>
+          <span class="link-like">Choose file</span>
+        </label>
+      </div>
+      <div class="upload-progress hidden" id="uploadProgressWrap">
+        <div class="upload-progress-track"><div id="uploadProgress"></div></div>
+        <p id="uploadProgressLabel">Uploading PDF…</p>
+      </div>
+      <div class="message" id="entryMessage"></div>
+    </section>
+
+    <section class="panel" id="stepConfigure">
+      <div class="section-heading"><button class="back" data-back="code">← Back</button><div><p class="eyebrow">Document setup</p><h1>Configure printing</h1></div></div>
+      <div class="configure-grid">
+        <aside class="document-card">
+          <div class="pdf-icon">PDF</div><h2 id="configFilename">Document.pdf</h2><p><span id="configPages">0</span> pages</p>
+        </aside>
+        <div class="options-card">
+          <section><p class="option-label">Number of copies</p><div class="stepper"><button id="copiesMinus">−</button><strong id="copiesValue">1</strong><button id="copiesPlus">+</button></div></section>
+          <section><p class="option-label">Color</p><div class="color-options" id="colorOptions"><button class="selected" data-color="Black and White">Black and White</button><button data-color="Colored">Colored</button></div></section>
+          <section><p class="option-label">Paper size</p><div class="size-options" id="sizeOptions"><button class="selected" data-size="A4">A4</button><button data-size="Letter">Letter</button></div></section>
+          <div class="config-total"><span>Estimated total</span><strong id="estimatedCost">₱0.00</strong></div>
+          <button class="primary" id="configureButton">Review and pay</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="stepPayment">
+      <div class="section-heading"><button class="back" data-back="configure">← Back</button><div><p class="eyebrow">Payment</p><h1>Review and insert coins</h1></div></div>
+      <div class="payment-grid">
+        <aside class="summary-card"><h2>Printing summary</h2><dl><div><dt>Filename</dt><dd id="sumFilename"></dd></div><div><dt>Pages</dt><dd id="sumPages"></dd></div><div><dt>Copies</dt><dd id="sumCopies"></dd></div><div><dt>Color</dt><dd id="sumColor">Black and White</dd></div><div><dt>Paper size</dt><dd id="sumSize"></dd></div><div><dt>Payment</dt><dd>Coins</dd></div></dl></aside>
+        <section class="payment-card">
+          <p class="option-label">Coin payment</p>
+          <div class="amount-row"><div><span>Total cost</span><strong id="totalCost">₱0.00</strong></div><div><span>Inserted</span><strong id="insertedAmount">₱0.00</strong></div><div><span>Remaining</span><strong id="remainingAmount">₱0.00</strong></div></div>
+          <div class="coin-visual"><div class="coin">₱</div><p id="paymentHint">Insert coins until the total is paid.</p></div>
+          <div class="progress-track"><div id="paymentProgress"></div></div>
+          <button class="pay-status" id="printButton" disabled>STILL PAYING</button>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" id="stepPrinting">
+      <div class="printing-card">
+        <div class="printer-animation"><div class="paper-sheet"></div><div class="printer-body"></div></div>
+        <p class="eyebrow" id="printEyebrow">Printing</p><h1 id="printTitle">Your file is printing.</h1><p id="printFilename"></p>
+        <div class="print-progress"><div id="printProgress"></div></div><p class="progress-label" id="printProgressLabel">Preparing print job…</p>
+        <button class="primary hidden" id="doneButton">Print another document</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
